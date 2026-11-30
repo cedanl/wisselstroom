@@ -9,6 +9,8 @@
 experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 <!-- badges: end -->
 
+> Part of the project page [Sectorale informatievoorziening](https://github.com/cedanl/sectorale-informatievoorziening).
+
 Each Higher Educational Institute (HEI) in the Netherlands can request
 its institute-specific files named “Bekostigingsbestanden”. The
 functions in this package extract information from these files related
