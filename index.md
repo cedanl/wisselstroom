@@ -1,0 +1,112 @@
+# wisselstroom
+
+> Part of the project page [Sectorale
+> informatievoorziening](https://github.com/cedanl/sectorale-informatievoorziening).
+
+Each Higher Educational Institute (HEI) in the Netherlands can request
+its institute-specific files named “Bekostigingsbestanden”. The
+functions in this package extract information from these files related
+to switching and continuing studies. It facilitates the HEIs gain
+insight in the prevalence of switching and/or continuing studies. Flows
+can be visualised by a Sankey diagram.
+
+## Installation
+
+You can install the development version of wisselstroom from
+[GitHub](https://github.com/) with:
+
+``` r
+
+# install.packages("devtools")
+devtools::install_github("cedanl/wisselstroom")
+```
+
+If you want to have the vignettes as well:
+
+``` r
+
+devtools::install_github("cedanl/wisselstroom", dependencies = TRUE, build_vignettes = TRUE)
+```
+
+## Example
+
+Read in your VLPBEK bekostigingsbestand file with
+[`read_bek_data()`](https://cedanl.github.io/wisselstroom/reference/read_bek_data.md):
+
+``` r
+
+path_to_file <- here::here("extdata", "VLPBEK_2025_20240115_99XX.csv")
+my_vlpbek_data <- read_bek_data(path_to_file)
+```
+
+This results in one large data set. Hidden in that data set are
+different sub data sets, which contain information about enrolment and
+degrees.
+
+To ease the access to this information, make a `flow_basics` object with
+the function
+[`make_flow_basics()`](https://cedanl.github.io/wisselstroom/reference/make_flow_basics.md):
+
+``` r
+
+my_flow_basics <- make_flow_basics(my_vlpbek_data)
+```
+
+Gain insights by using the
+[`make_flow_insights()`](https://cedanl.github.io/wisselstroom/reference/make_flow_insights.md)
+function. The resulting object contains summary information related to
+switching HEIs and/or programs, which can be plotted using for instance
+[`plot_brinflows()`](https://cedanl.github.io/wisselstroom/reference/plot_brinflows.md):
+
+``` r
+
+my_flow_insights <- make_flow_insights(my_flow_basics)
+plot_brinflows(my_flow_insights, display_labels = TRUE)
+```
+
+## Vignettes
+
+Read the introduction vignette with more background information:
+
+``` r
+
+vignette("wisselstroom", package = "wisselstroom")
+```
+
+Browse the vignettes:
+
+``` r
+
+browseVignettes("wisselstroom")
+```
+
+## Citation
+
+``` r
+
+citation("wisselstroom")
+#> To cite package 'wisselstroom' in publications use:
+#> 
+#>   Jansen M (2024). _wisselstroom, an R package to obtain insight in
+#>   patterns of study programme switch_.
+#> 
+#> A BibTeX entry for LaTeX users is
+#> 
+#>   @Manual{,
+#>     title = {{wisselstroom}, an R package to obtain insight in patterns of study programme switch},
+#>     author = {Martine Jansen},
+#>     publisher = {Center for Educational Data Analytics (CEDA), NPuls},
+#>     year = {2024},
+#>   }
+```
+
+## Acknowledgements
+
+- Thank you Npuls and Fontys University of Applied Sciences for
+  providing the opportunity to develop this package
+- Thank you co-workers from Fontys University of Applied Sciences for
+  your interesting questions regarding switch
+- Thank you Corneel, Bram, Tomer, Amir, Tony and Damiette for your
+  valuable input
+- The code for the Sankey diagram is adapted from code found end of may
+  2024 at <https://github.com/ssp3nc3r/ggSankeyGrad>
